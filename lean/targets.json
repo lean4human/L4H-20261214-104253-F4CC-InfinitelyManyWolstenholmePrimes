@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "42babd44c11dad7867504956fd9a49f7770fd40e0733bd26525c172587ce1412",
       "source": {
-        "revision": "b02b6a2fdd7c2851458933dae4abcfed9522884b",
+        "revision": "a148e6c0b4d3d8e52aa84cbec3f3edc98198ea58",
         "path": "README.md",
-        "sha256": "46fa86a8d26da3ef99b35ed12641dca8013f5313530b278add390d7971660676",
+        "sha256": "d1387c59db47dc3f7bac33f371d155295b4c52ff58faa77a5d7ea0bb0c2b098b",
         "authors": [
           "Richard J. McIntosh"
         ],
