@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-104253-F4CC-InfinitelyManyWolstenholmePrimes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "42babd44c11dad7867504956fd9a49f7770fd40e0733bd26525c172587ce1412",
+      "source": {
+        "revision": "b02b6a2fdd7c2851458933dae4abcfed9522884b",
+        "path": "README.md",
+        "sha256": "46fa86a8d26da3ef99b35ed12641dca8013f5313530b278add390d7971660676",
+        "authors": [
+          "Richard J. McIntosh"
+        ],
+        "locator": "Section 4, printed page 387 (PDF page 7), paragraph beginning “We conjecture that there are infinitely many Wolstenholme primes”. Equation (4) is on printed page 385.",
+        "prior_credit": "McIntosh stated the conjecture and gave a probabilistic heuristic in 1995. Booker, Hathi, Mossinghoff, and Trudgian established the finite search result below one hundred billion. Google DeepMind’s Formal Conjectures provides an upstream Lean statement."
+      },
+      "reading": {
+        "en": {
+          "statement": "There are infinitely many Wolstenholme primes. A Wolstenholme prime is a prime $p\\ge 5$ satisfying\n\n$$\\binom{2p-1}{p-1}\\equiv 1 \\pmod{p^4}.$$",
+          "title": "Infinitely Many Wolstenholme Primes",
+          "value": "The conjecture asks whether Wolstenholme’s binomial congruence strengthens by one power of the prime for infinitely many primes. A verified proof or disproof would settle the qualitative prediction in McIntosh’s heuristic."
+        },
+        "zh": {
+          "statement": "Wolstenholme 素数有无穷多个。若素数 $p\\ge 5$ 满足下式，则称 $p$ 为 Wolstenholme 素数。\n\n$$\\binom{2p-1}{p-1}\\equiv 1 \\pmod{p^4}.$$",
+          "title": "Wolstenholme 素数的无穷性",
+          "value": "这条猜想询问，Wolstenholme 定理中的二项式系数同余能否对无穷多个素数从模三次幂加强到模四次幂。证明或否证可确定 McIntosh 启发式预测的无穷性。"
+        }
+      }
+    }
+  }
 }
