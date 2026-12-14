@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "在自然数中有上界的集合一定有限，每个有限集合也有上界，空集同样有上界，因此无限性确实等价于可任意超出上界。",
+      "clause": "en-infinitude",
+      "conclusion": "英文断言无限集合。Lean 声明的正向目标证明该集合无限，反向目标证明整个无限性命题的否定。",
+      "definitions": "Wolstenholme 素数在紧随其后的定义中由素性、至少为 5 和模 p⁴ 同余三项共同确定。",
+      "dependencies": "目标用 Mathlib 的 Set.Infinite 表述无限性。固定上游同名定理以 sorry 占位，无法充当解答。",
+      "hypotheses": "p 的取值条件全在集合括号内逐一施加。原文的概率启发式并未成为命题的额外前提。",
+      "nonvacuity": "固定计算已经给出两个合格素数，说明集合非空。无限性要求任何上界之外继续存在实例。",
+      "quantifiers": "Set.Infinite 作用于整个满足谓词的自然数集合。等价地，每个自然数上界 N 都有某个合格的 p 严格超过 N。",
+      "scope_and_credit": "该英文句子转述 McIntosh 原刊第 387 页的无穷性猜想。该页的随机余数假设只支撑启发式。https://www.impan.pl/shop/publication/transaction/download/product/108561?download.pdf#page=7",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "即使在给定范围内仅有两个已知实例，也不能排除该范围之外存在合格素数。取任一固定范围都不足以否证。",
+      "clause": "zh-infinitude",
+      "conclusion": "中文要求合格素数没有有限上界。否证等价于给出某个自然数上界，证明全部合格素数都在其下含端点。",
+      "definitions": "中文紧接着给出 Wolstenholme 素数的判定。集合构造把这个名称展开为同一个有三项条件的谓词。",
+      "dependencies": "中文语义对应自然数上的 Set.Infinite。此对应依靠自然数的有限初段性质，无需引用原论文的概率启发式。",
+      "hypotheses": "自然数域、素性及门槛来自中文假设和定义。二项式同余属于每个候选 p 的成员条件。",
+      "nonvacuity": "16843 与 2124679 都满足题意。它们是非空的见证，无穷性还要求有超过任意给定界的见证。",
+      "quantifiers": "中文的“有无穷多个”量化整个合格素数集合。展开成自然数上界时，量词次序是任给 N，再找可以随 N 变化的 p。",
+      "scope_and_credit": "中文与英文指向 McIntosh 的同一条猜想。Booker 等定理 1.1 所给的有限区间结论属于单独的计算成果。https://arxiv.org/pdf/2101.11157v2#page=4",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "门槛 5 与上游严格门槛 7 之间仅有候选素数 5 和 7。其余数分别为 126 模 625 和 1716 模 2401，两者均不等于 1。",
+      "clause": "en-domain",
+      "conclusion": "目标只统计同时满足这两个条件和四次幂同余的自然数。增加门槛的上游形式仍表达同一个无限性结论。",
+      "definitions": "prime natural numbers 对应 Nat.Prime 定义下的自然数，p 至少为 5 对应含端点的 5 ≤ p。",
+      "dependencies": "Nat.Prime 与自然数序分别提供素性和含端点门槛。p 至少为 5 时，两处减一对应普通的整数下标。",
+      "hypotheses": "英文的素性和门槛都是与同余并列的成员条件。原刊第 387 页对商的定义采用同一门槛。",
+      "nonvacuity": "p 等于 5 与 7 都通过素性和本站门槛。其他素数仍可通过全部条件，例如 16843。",
+      "quantifiers": "p 由自然数集合构造式绑定。5 ≤ p 和 Nat.Prime p 同时约束每个进入这个集合的候选数。",
+      "scope_and_credit": "本站采用 McIntosh 原刊第 387 页的范围。上游第 47 至 48 行采用 p > 7，差异仅涉及两个已经排除的边界素数。https://www.impan.pl/shop/publication/transaction/download/product/108561?download.pdf#page=7 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/WolstenholmePrime.lean#L47-L48",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "0 至 4 被门槛排除。5、7 是门槛之间的素数，6 被素性排除，故上游与本站形式的边界差异已穷尽。",
+      "clause": "zh-domain",
+      "conclusion": "中文允许先检查 5 和 7。计算表明两数均不在最终集合，因此上游严格大于 7 的版本与本站集合相等。",
+      "definitions": "“满足 p 至少为 5 的素数”要求 p 同时是素数并达到门槛。Lean 用自然数的不等式和素性合取实现。",
+      "dependencies": "中文题面和管理回执中的门槛公式与手稿逐字一致。KaTeX 0.19.1 严格渲染得到含 ≥ 的行内数学。",
+      "hypotheses": "中文假设中的门槛是含等号的。题面定义还要求该 p 的二项式余数条件，三项对每个 p 同时生效。",
+      "nonvacuity": "中文范围包括所有大于 7 的素数，尤其包括已经在有限搜索中确认的两个合格素数。",
+      "quantifiers": "中文的 p 在素数中取值，素数的正整数域与 Lean 中的 ℕ 及 Nat.Prime 配合一致。上界量词在选取 p 之前。",
+      "scope_and_credit": "门槛按 McIntosh 第 387 页的 Wolstenholme 商核对，它不应与第 385 页推导某条模五次幂恒等式时使用的 p ≥ 7 混同。https://www.impan.pl/shop/publication/transaction/download/product/108561?download.pdf#page=7 https://www.impan.pl/shop/publication/transaction/download/product/108561?download.pdf#page=5",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在 p = 5 时系数是 C(9,4) = 126，在 p = 7 时系数是 C(13,6) = 1716，核实了上下标和门槛附近的结果。",
+      "clause": "binomial",
+      "conclusion": "该系数是 Nat.ModEq 要比较的左侧自然数，右侧常数是 1。中英文均使用同一组上下参数。",
+      "definitions": "Nat.choose 的第一个参数是上标 2p−1，第二个参数是下标 p−1，与原刊式 (4) 的堆叠顺序相同。",
+      "dependencies": "目标用 Mathlib 提供的 Nat.choose 直接表示原式，不调用 Wolstenholme 商、伯努利数或调和数的替代判据。",
+      "hypotheses": "p 至少为 5，故两个减一都不会在自然数中发生截断，下标也满足 0 ≤ p−1 ≤ 2p−1。",
+      "nonvacuity": "两个参数始终处在合法选择范围内，故系数不会因为下标超出上标而自动取零或让同余退化。",
+      "quantifiers": "对每一个候选素数，二项式的两个参数都由同一个 p 确定。下标没有另外的量词，也不随上界单独选择。",
+      "scope_and_credit": "式 (4) 位于 McIntosh 印本第 385 页。Booker 等也用中心二项式 C(2p,p) 对应余数 2 的写法。两式相差因子 2，对允许的奇素数可模 p⁴ 消去。https://www.impan.pl/shop/publication/transaction/download/product/108561?download.pdf#page=5 https://arxiv.org/pdf/2101.11157v2#page=1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "独立计算得到 p = 5 和 p = 7 的模 p⁴ 余数为 126 和 1716，均排除。将指数换成 3 或 5 会改变判据。",
+      "clause": "congruence",
+      "conclusion": "题面与 Lean 都要求该二项式模 p⁴ 余 1。经典定理只保证模 p³，达到四次幂是无限性命题中的成员判据。",
+      "definitions": "Nat.ModEq 的参数依次是 p⁴、C(2p−1,p−1) 和 1，语义是两个自然数除以 p⁴ 后余数相等。",
+      "dependencies": "两种语言的显示公式均由 KaTeX 0.19.1 严格渲染并读取到二项式、同余符号和指数。数学对应依靠式 (4) 及 Nat.ModEq 的余数语义。",
+      "hypotheses": "p ≥ 5 保证模数 p⁴ 大于 1。原刊 Wolstenholme 商分母是 p³，商模 p 余零恰好表示二项式减一可被 p⁴ 整除。",
+      "nonvacuity": "Booker 等的定理 1.1 给出符合该余数判定的两个实例。边界反例 5 和 7 表明条件并非对所有合格门槛内的素数自动成立。",
+      "quantifiers": "同余按每个候选 p 单独求值，模数随 p 取它的四次幂。Set.Infinite 再应用于所有通过判定的 p。",
+      "scope_and_credit": "AlphaProof 链接中的定理只证明模 p³。McIntosh 第 387 页的模 p⁵ 无解猜想另有结论，Jones 的逆命题则用合数 n 和模 n³。https://github.com/mo271/formal-conjectures/blob/d833ed31d82693f10bed7a4c9ac329545b556a03/FormalConjectures/Wikipedia/WolstenholmePrime.lean#L34 https://www.impan.pl/shop/publication/transaction/download/product/108561?download.pdf#page=7 https://www.impan.pl/shop/publication/transaction/download/product/108561?download.pdf#page=1",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f01aef2f04ccbbeff877a3c174e1fba1b8d5112cdeddb594ec96aaf6ed7f9842",
+  "repository": "lean4human/L4H-20261214-104253-F4CC-InfinitelyManyWolstenholmePrimes",
+  "reviewer_operation": "site-review-dou0zi0Oj_ydeSkR5oEm4hcUf4RDp9KFrN-4kicmbaU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原刊 PDF 的 SHA-256 88d84a433dda80182799efa711f3f810947dc0fd30db0069aba08a5f43e738d1 与原始核读登记一致。PDF 第 7 页的无穷性整句与第 5 页式 (4) 共同固定范围，商的定义给出 p ≥ 5。原刊在第 387 页归功于 Selfridge 与 Pollak 首次找到 16843，归功于 Buhler、Crandall、Ernvall、Metsänkylä 找到 2124679，并说明 McIntosh 后来独立找到后者。McIntosh 报告 p < 2×10⁸ 的有限搜索，Booker 等把有限范围扩大到 p < 10¹¹。管理引文的原刊 DOI、卷期、页码及三条引用定位分别和出版社元数据及两份固定预印本核对。上游源码的 Git blob SHA-1 为 8fa23ec287f937f37003752db1261ce55603cdeb，与固定登记一致。题仓第 3 版、同版管理回执中的题仓提交和冻结坐标一致，Target.lean 字节的 SHA-256 等于 targetDigest。英文和中文逐条覆盖资格、精确同余和无限性。原刊第 387 页后接的模 p⁵ 无解猜想、Jones 的合数逆命题以及式 (5) 后的分类均各有独立范围。所查有限计算、局部形式化和预印本没有给出冻结命题的完整证明或否证。https://www.impan.pl/shop/publication/transaction/download/product/108561?download.pdf#page=7 https://www.impan.pl/shop/publication/transaction/download/product/108561?download.pdf#page=5 https://www.impan.pl/shop/publication/transaction/download/product/108561?download.pdf#page=1 https://arxiv.org/pdf/2101.11157v2#page=4 https://arxiv.org/pdf/2303.15010v1#page=1 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/WolstenholmePrime.lean#L89-L92",
+  "source_digest": "d1387c59db47dc3f7bac33f371d155295b4c52ff58faa77a5d7ea0bb0c2b098b",
+  "target_id": "proposition"
+}
