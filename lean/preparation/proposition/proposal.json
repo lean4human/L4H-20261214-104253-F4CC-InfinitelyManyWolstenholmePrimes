@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "There are infinitely many Wolstenholme primes.",
+      "id": "en-infinitude",
+      "lean_fragment": "Set.Infinite {p : ℕ | 5 ≤ p ∧ Nat.Prime p ∧ Nat.ModEq (p ^ 4) (Nat.choose (2 * p - 1) (p - 1)) 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Wolstenholme 素数有无穷多个。",
+      "id": "zh-infinitude",
+      "lean_fragment": "Set.Infinite {p : ℕ | 5 ≤ p ∧ Nat.Prime p ∧ Nat.ModEq (p ^ 4) (Nat.choose (2 * p - 1) (p - 1)) 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The variable $p$ ranges over prime natural numbers with $p\\ge 5$.",
+      "id": "en-domain",
+      "lean_fragment": "p : ℕ | 5 ≤ p ∧ Nat.Prime p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "变量 $p$ 是满足 $p\\ge 5$ 的素数。",
+      "id": "zh-domain",
+      "lean_fragment": "p : ℕ | 5 ≤ p ∧ Nat.Prime p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\binom{2p-1}{p-1}",
+      "id": "binomial",
+      "lean_fragment": "Nat.choose (2 * p - 1) (p - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\binom{2p-1}{p-1}\\equiv 1 \\pmod{p^4}.$$",
+      "id": "congruence",
+      "lean_fragment": "Nat.ModEq (p ^ 4) (Nat.choose (2 * p - 1) (p - 1)) 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a148e6c0b4d3d8e52aa84cbec3f3edc98198ea58",
+  "reading": {
+    "en": {
+      "contribution": "A proof would establish that every bound is exceeded by a prime with the fourth-power congruence. A disproof would establish a bound beyond which no prime has that property.",
+      "credit": "Richard J. McIntosh formulated the infinitude conjecture and its probabilistic heuristic in 1995. Andrew R. Booker, Shehzad Hathi, Michael J. Mossinghoff, and Timothy S. Trudgian established the finite search result below one hundred billion. The Formal Conjectures authors supplied the upstream Lean statement.",
+      "motivation": "Wolstenholme’s theorem gives a binomial congruence modulo the cube of every prime at least five. For some primes the same congruence holds modulo the fourth power. The conjecture asks whether this strengthening occurs at arbitrarily large primes.",
+      "statement": "There are infinitely many Wolstenholme primes. A Wolstenholme prime is a prime $p\\ge 5$ satisfying\n\n$$\\binom{2p-1}{p-1}\\equiv 1 \\pmod{p^4}.$$",
+      "title": "Infinitely Many Wolstenholme Primes"
+    },
+    "zh": {
+      "contribution": "证明须表明任给一个自然数，都有超过它且满足模四次幂同余的素数。否证须给出一个上界，超过它的素数均不满足该同余。",
+      "credit": "Richard J. McIntosh 在 1995 年提出无穷性猜想并给出概率启发式。Andrew R. Booker、Shehzad Hathi、Michael J. Mossinghoff 和 Timothy S. Trudgian 核定了小于一千亿的全部实例。Formal Conjectures 的作者提供了上游 Lean 陈述。",
+      "motivation": "Wolstenholme 定理给出对每个不小于五的素数成立的模三次幂二项式系数同余。某些素数还能把同余加强到模四次幂。这条猜想问，满足更强同余的素数能否任意大。",
+      "statement": "Wolstenholme 素数有无穷多个。若素数 $p\\ge 5$ 满足下式，则称 $p$ 为 Wolstenholme 素数。\n\n$$\\binom{2p-1}{p-1}\\equiv 1 \\pmod{p^4}.$$",
+      "title": "Wolstenholme 素数的无穷性"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-104253-F4CC-InfinitelyManyWolstenholmePrimes",
+  "review_scope": {
+    "boundary_cases": "设 A 采用原刊及本站 p ≥ 5，B 采用固定 Formal Conjectures 上游 p > 7。B ⊆ A 且 A 去掉 B 后仅可能有 5、7，删去有限集合保留无限性。更强地，C(9,4) = 126 在模 625 下余 126，C(13,6) = 1716 在模 2401 下余 1716，故两数均不属于 A 且 A = B。",
+    "correspondence": {
+      "conclusion": "令 P 为该集合无限。证明确立对每个自然数 N 存在一个 p > N 同时满足三个条件。否证是证明 ¬P，等价于存在自然数 N 使每个满足三个条件的 p 都 ≤ N。冻结题仓稿给出的接口分别为 wishpool_solution : wishpool_target_prop 和 wishpool_disproof : ¬ wishpool_target_prop。",
+      "correspondence": "管理回执的 Lean 表达式逐字等于 Target.lean 中定义体的表达式。正向的 Set.Infinite 对应两种语言的无穷性。两种语言的题面和假设从冻结手稿提取并与同版管理回执及实现回执核对一致。用指定 KaTeX 0.19.1 严格渲染，英文题面和假设各 2 处，中文题面 3 处、假设 2 处，均渲染成功。两份显示式均为 C(2p−1,p−1) 模 p⁴ 同余于 1。",
+      "definitions": "用 C(2p−1,p−1) 表示二项式系数。对素数 p ≥ 5，经典 p³ 同余给出整数商 Wₚ = (C(2p−1,p−1)−1)/p³。Wₚ 被 p 整除与式 (4) 等价，所以使用直接的 p⁴ 同余。",
+      "hypotheses": "自然数 p 的素性、p ≥ 5、模 p⁴ 同余共同定义集合。原刊导出约 log log x 的随机余数假定只用在启发式。",
+      "reviewer": "site-review-dou0zi0Oj_ydeSkR5oEm4hcUf4RDp9KFrN-4kicmbaU",
+      "scope": "正式分类是开放问题、研究论文来源、猜想和经典名题，主题为数论、素数和模算术。Booker 等 arXiv:2101.11157v2 第 4 页定理 1.1 及第 3.3 节确认 p < 10¹¹ 的全部两个实例 16843、2124679。Carofiglio、De Filpo、Gambini 的 arXiv:2303.15010v1 第 1 页在 2023-03-27 仍称无穷性为猜想，该页提到的旧搜索界由 Booker 等的定理补足。第 387 页另问模 p⁵ 是否无素数解。Jones 的逆命题问是否存在满足 C(2n−1,n−1) ≡ 1 (mod n³) 的合数 n。第 385 页式 (5) 后另有关于模 n² 解的分类猜想。https://arxiv.org/pdf/2101.11157v2#page=4 https://arxiv.org/pdf/2303.15010v1#page=1 https://www.impan.pl/shop/publication/transaction/download/product/108561?download.pdf#page=7 https://www.impan.pl/shop/publication/transaction/download/product/108561?download.pdf#page=1 https://www.impan.pl/shop/publication/transaction/download/product/108561?download.pdf#page=5",
+      "source_statement": "原刊为 Richard J. McIntosh，Acta Arithmetica 71(4)，381–389（1995），DOI 10.4064/aa-71-4-381-389。第 4 节印本第 387 页（PDF 第 7 页）原句为“We conjecture that there are infinitely many Wolstenholme primes and provide the following heuristic argument.” 定义的式 (4) 位于印本第 385 页（PDF 第 5 页）。https://www.impan.pl/shop/publication/transaction/download/product/108561?download.pdf#page=7 https://www.impan.pl/shop/publication/transaction/download/product/108561?download.pdf#page=5"
+    },
+    "dependencies": "本地完成声明语义和摘要的静态核对。目标仅导入 Mathlib，直接用 Set.Infinite、Nat.Prime、Nat.choose 和 Nat.ModEq。固定上游文件标注 Apache-2.0，第 89 至 92 行的无穷性声明以 sorry 占位。第 56、62 行只给出具体素数的声明，首个标识中的 16483 在类型中实际为 16843。AlphaProof 链接的固定声明证明模 p³ 的经典定理。仅凭所查成果无法认定已有同范围证明或否证。本站解答验收需对相同冻结目标核对证明方向、固定提交的必需 CI 结论及同一运行与尝试的必需产物。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/WolstenholmePrime.lean#L44-L92 https://github.com/mo271/formal-conjectures/blob/d833ed31d82693f10bed7a4c9ac329545b556a03/FormalConjectures/Wikipedia/WolstenholmePrime.lean#L34 2026 年的固定 arXiv:2604.01578v1 在第 3 页将已知实例有限用于类比，arXiv:2608.11941v2 表中 A064169 和 A309391 均用 p = 16843 来构造另两道调和数题的反例。这些结果的证明范围分别是类比所讨论的对象和单个素数的应用。https://arxiv.org/pdf/2604.01578v1#page=3 https://arxiv.org/abs/2608.11941v2",
+    "domains": "∀ N 中的 N 和集合所绑定的 p 都是自然数。N 是任意上界，p 可随 N 改变且必须为素数，二项式参数 2p−1 与 p−1 和模数 p⁴ 都由该 p 确定。",
+    "nonvacuity": "16843、2124679 证明成员条件可以实现。有限搜索即使穷尽 p < 10¹¹，仍只有有限范围的结论，不能判定每个上界之外是否有实例。https://arxiv.org/pdf/2101.11157v2#page=4",
+    "preparer": "site-publication-a148e6c0b4d3d8e52aa84cbec3f3edc98198ea58",
+    "reviewer": "site-review-dou0zi0Oj_ydeSkR5oEm4hcUf4RDp9KFrN-4kicmbaU",
+    "source_sha256": "d1387c59db47dc3f7bac33f371d155295b4c52ff58faa77a5d7ea0bb0c2b098b",
+    "target_digest": "42babd44c11dad7867504956fd9a49f7770fd40e0733bd26525c172587ce1412"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Richard J. McIntosh"
+    ],
+    "locator": "Section 4, printed page 387 (PDF page 7), paragraph beginning “We conjecture that there are infinitely many Wolstenholme primes”. Equation (4) is on printed page 385.",
+    "path": "README.md",
+    "prior_credit": "McIntosh stated the conjecture and gave a probabilistic heuristic in 1995. Booker, Hathi, Mossinghoff, and Trudgian established the finite search result below one hundred billion. Google DeepMind’s Formal Conjectures provides an upstream Lean statement.",
+    "revision": "a148e6c0b4d3d8e52aa84cbec3f3edc98198ea58",
+    "sha256": "d1387c59db47dc3f7bac33f371d155295b4c52ff58faa77a5d7ea0bb0c2b098b"
+  },
+  "source_digest": "d1387c59db47dc3f7bac33f371d155295b4c52ff58faa77a5d7ea0bb0c2b098b",
+  "sources": {
+    "README.md": {
+      "sha256": "d1387c59db47dc3f7bac33f371d155295b4c52ff58faa77a5d7ea0bb0c2b098b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nSet.Infinite {p : ℕ | 5 ≤ p ∧ Nat.Prime p ∧ Nat.ModEq (p ^ 4) (Nat.choose (2 * p - 1) (p - 1)) 1}\n)\n",
+    "state": "preparing",
+    "target_digest": "42babd44c11dad7867504956fd9a49f7770fd40e0733bd26525c172587ce1412"
+  },
+  "target_id": "proposition"
+}
